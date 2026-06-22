@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "0.0.0.0:5005:5005"   # Bound to all interfaces
+    environment:
+      - FLASK_DEBUG=1           # Debug in production
+      - SECRET_KEY=dev
+      - DB_PASSWORD=admin       # Hardcoded in compose
+    volumes:
+      - .:/app                  # Full source mounted into container
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_PASSWORD=admin # Default weak password
+      - POSTGRES_USER=admin
+    ports:
+      - "0.0.0.0:5432:5432"   # DB port exposed to internet
